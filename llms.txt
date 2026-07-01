@@ -1,0 +1,25 @@
+# Enterprise MCP Server Template
+
+> A production-ready TypeScript template for building Model Context Protocol (MCP) servers.
+
+## Description
+This repository contains a robust, enterprise-grade template for creating Model Context Protocol (MCP) servers using TypeScript, Node.js, `esbuild`, `zod`, and `pino`. It provides a structured architectural foundation with built-in validation, secure logging (stderr routing), and fast bundling to simplify the development of AI agent tools, resources, and prompts.
+
+## Key Technologies
+- **Model Context Protocol (MCP)**: `@modelcontextprotocol/sdk` for JSON-RPC stdio communication.
+- **TypeScript**: Strict type-checking and modern syntax.
+- **Zod**: Schema validation for environment configurations and AI tool payloads.
+- **esbuild**: Rapid bundling into a single executable `dist/index.js`.
+- **Pino**: Structured logging safely routed to `stderr`.
+- **Vitest**: Fast and reliable unit testing framework.
+
+## Structure
+- `/src/tools`: MCP Tool definitions and execution handlers.
+- `/src/resources`: MCP Resource definitions and URI templates.
+- `/src/prompts`: MCP Prompt templates.
+- `/src/services`: Decoupled business logic.
+- `/src/config`: Environment variable validation.
+- `/src/utils`: Error handling and logger setup.
+
+## Usage for LLMs
+When interacting with this codebase, understand that it represents an MCP Server that communicates over `stdio`. The `stdout` stream must be strictly reserved for JSON-RPC messages; all traditional logging is routed to `stderr` via the custom `pino` configuration in `src/utils/logger.ts`. When extending this template, new business logic should be placed in `src/services/` and then exposed via `src/tools/` or `src/resources/`.
