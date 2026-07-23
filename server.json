@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.qmmughal/mcp-server-template",
+  "description": "Production-grade MCP Server Template for TypeScript and Node.js.",
+  "repository": {
+    "url": "https://github.com/qmmughal/mcp-server-template",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@qmmughal/mcp-server-template",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

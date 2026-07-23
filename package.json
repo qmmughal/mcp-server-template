@@ -6,6 +6,7 @@
   "type": "module",
   "license": "MIT",
   "author": "Qaiser Mehmood",
+  "mcpName": "io.github.qmmughal/mcp-server-template",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/qmmughal/mcp-server-template.git"
