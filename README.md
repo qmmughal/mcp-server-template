@@ -98,16 +98,39 @@ In Cursor, navigate to **Settings -> Features -> MCP** and add a new MCP server:
 - `src/services/`: Core business logic, keeping protocol handlers thin and testable.
 - `src/utils/errors.ts`: Standardized error handling aligned with MCP error codes.
 
-## 📦 Publishing & Registry
+## 🧪 Deterministic Testing & Drift Detection with `mcp-vcr`
 
-`package.json` is publish-ready (scoped name `@qmmughal/mcp-server-template`, license, repository, keywords), and `server.json` + `.github/workflows/publish-mcp.yml` are wired up to publish to both **npm** and the **[MCP Registry](https://modelcontextprotocol.io/registry)** automatically whenever a `v*` tag is pushed:
+You can record, replay offline, and verify live tool schemas against cassettes using [`mcp-vcr`](https://github.com/qmmughal/mcp-vcr) without burning LLM tokens:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+# Record live stdio traffic with automatic secret redaction
+npx mcp-vcr record --cassette ./cassettes/server.yaml -- node dist/index.js
+
+# Verify live server responses & MCP schemas in CI
+npx mcp-vcr verify --cassette ./cassettes/server.yaml --validate-schema -- node dist/index.js
 ```
 
-The workflow needs one repo secret before it can run: `NPM_TOKEN` (an npm automation token with publish rights to the `@qmmughal` scope). MCP Registry auth uses GitHub OIDC, so no extra secret is needed there.
+## 🐳 Docker & Distribution
+
+```bash
+# npm / npx
+npx @qmmughal/mcp-server-template
+
+# GitHub Container Registry (GHCR)
+docker run --rm -i ghcr.io/qmmughal/mcp-server-template:latest
+
+# GitHub Packages
+npm install @qmmughal/mcp-server-template --registry=https://npm.pkg.github.com
+```
+
+## 📦 Publishing & Registry
+
+`package.json` is publish-ready (scoped name `@qmmughal/mcp-server-template`, license, repository, keywords), and `server.json` + `.github/workflows/release.yml` publish to **npm (OIDC Trusted Publishing)**, **GitHub Packages**, **GHCR Docker**, **GitHub Releases**, and the **[Official MCP Registry](https://modelcontextprotocol.io/registry)** automatically whenever a `v*` tag is pushed:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
 
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome! Feel free to check the issues page.
